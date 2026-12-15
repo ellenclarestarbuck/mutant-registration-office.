@@ -34,6 +34,12 @@ export const getMutantsById = async (req, res) => {
 export const createNewMutant = async (req, res) => {
   const { name, codename, power } = req.body;
 
+  if (typeof name !== 'string' || name.trim() === '') {
+    return res.status(400).json({
+      error: 'Name must be a non-empty string',
+    });
+  }
+
   try {
     const [newMutant] = await db('mutants')
       .insert({ name, codename, power })
