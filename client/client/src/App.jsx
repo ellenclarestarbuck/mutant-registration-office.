@@ -1,7 +1,22 @@
-// import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import './App.css';
+import MutantSearch from './mutantSearch.jsx';
+import MutantModal from './mutantModal.jsx';
+const App = () => {
+  const [mutants, setMutants] = useState([]);
+  const [selectedMutant, setSelectedMutant] = useState(null);
 
-function App() {
+  useEffect(() => {
+    const fetchMutants = async () => {
+      const url = '/api/mutants';
+      const response = await fetch(url);
+      const data = await response.json();
+      setMutants(data);
+    };
+
+    fetchMutants();
+  }, []);
+
   return (
     <>
       <section id="center">
@@ -9,16 +24,17 @@ function App() {
           <h1>Mutant Registration Office</h1>
           <h2>Registered Mutants</h2>
         </div>
-        {/* <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button> */}
+
+        <MutantSearch mutants={mutants} onSelectMutant={setSelectedMutant} />
+        {selectedMutant && (
+          <MutantModal
+            mutant={selectedMutant}
+            onClose={() => setSelectedMutant(null)}
+          />
+        )}
       </section>
     </>
   );
-}
+};
 
 export default App;
