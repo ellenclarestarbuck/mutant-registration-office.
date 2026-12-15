@@ -1,5 +1,13 @@
 import db from '../db.js';
 
+const isValid = (value, maxLength = Infinity) => {
+  return (
+    typeof value === 'string' &&
+    value.trim() !== '' &&
+    value.length <= maxLength
+  );
+};
+
 export const getAllMutants = async (req, res) => {
   try {
     const allMutants = await db('mutants').select('*').orderBy('id', 'asc');
@@ -34,9 +42,10 @@ export const getMutantsById = async (req, res) => {
 export const createNewMutant = async (req, res) => {
   const { name, codename, power } = req.body;
 
-  if (typeof name !== 'string' || name.trim() === '') {
+  if (!isValid(name, 255) || !isValid(codename, 255) || !isValid(power)) {
     return res.status(400).json({
-      error: 'Name must be a non-empty string',
+      error:
+        'All fields must be non-empty strings. Name and codename must not exceed 255 characters.',
     });
   }
 
@@ -57,6 +66,13 @@ export const createNewMutant = async (req, res) => {
 export const updateMutant = async (req, res) => {
   const mutantId = Number(req.params.id);
   const { name, codename, power } = req.body;
+
+  if (!isValid(name, 255) || !isValid(codename, 255) || !isValid(power)) {
+    return res.status(400).json({
+      error:
+        'All fields must be non-empty strings. Name and codename must not exceed 255 characters.',
+    });
+  }
 
   try {
     const [updatedMutant] = await db('mutants')
