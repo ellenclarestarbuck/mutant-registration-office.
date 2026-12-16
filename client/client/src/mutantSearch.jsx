@@ -1,13 +1,24 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import MutantCard from './mutantCard.jsx';
 
 const MutantSearch = ({ mutants, onSelectMutant }) => {
   const [searchTerm, setSearchTerm] = useState('');
+  const [debouncedSearchTerm, setDebouncedSearchTerm] = useState('');
 
-  const normalisedSearch = searchTerm.trim().toLowerCase();
+  const normalisedSearch = debouncedSearchTerm.trim().toLowerCase();
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedSearchTerm(searchTerm);
+    }, 300);
+
+    return () => {
+      clearTimeout(timer);
+    };
+  }, [searchTerm]);
 
   const filteredMutants =
-    normalisedSearch.length >= 2
+    normalisedSearch.length >= 4
       ? mutants.filter((mutant) => {
           return (
             mutant.codename.toLowerCase().includes(normalisedSearch) ||
@@ -36,18 +47,29 @@ const MutantSearch = ({ mutants, onSelectMutant }) => {
       </div>
 
       <div>
-        {filteredMutants.map((mutant) => (
-          <MutantCard
-            key={mutant.id}
-            mutant={mutant}
-            onClick={() => onSelectMutant(mutant)}
-          />
-        ))}
-
-        {normalisedSearch.length >= 2 && filteredMutants.length === 0 && (
-          <p>No mutants found with that name</p>
-        )}
+        {normalisedSearch.length >= 4 &&
+          filteredMutants.length !== 0 &&
+          (filteredMutants.length > 1 ? (
+            <p className="mutant-search__count">
+              {filteredMutants.length} results found
+            </p>
+          ) : (
+            <p className="mutant-search__count">
+              {filteredMutants.length} result found
+            </p>
+          ))}
       </div>
+      {filteredMutants.map((mutant) => (
+        <MutantCard
+          key={mutant.id}
+          mutant={mutant}
+          onClick={() => onSelectMutant(mutant)}
+        />
+      ))}
+
+      {normalisedSearch.length >= 4 && filteredMutants.length === 0 && (
+        <p>No mutants found with that name</p>
+      )}
     </div>
   );
 };

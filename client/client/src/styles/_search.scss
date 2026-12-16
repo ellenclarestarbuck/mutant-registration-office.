@@ -16,13 +16,16 @@ input {
 .mutant-search {
   label {
     display: block;
-    margin-bottom: 5px;
   }
   &__hint {
     color: $color-grey;
-    margin: 10px 0;
+    margin: 5px 0 10px 0;
   }
   &__field {
     margin-bottom: 30px;
+  }
+
+  &__count {
+    font-weight: 700;
   }
 }

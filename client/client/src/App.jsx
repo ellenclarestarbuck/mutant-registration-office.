@@ -71,7 +71,7 @@ const App = () => {
           <MutantSearch mutants={mutants} onSelectMutant={setSelectedMutant} />
         )}
         <button
-          className="mutant-registration-button"
+          className="button button--primary"
           onClick={() => setIsRegistering(true)}
         >
           Register a new mutant
