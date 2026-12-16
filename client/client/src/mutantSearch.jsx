@@ -7,7 +7,7 @@ const MutantSearch = ({ mutants, onSelectMutant }) => {
   const normalisedSearch = searchTerm.trim().toLowerCase();
 
   const filteredMutants =
-    normalisedSearch.length >= 4
+    normalisedSearch.length >= 2
       ? mutants.filter((mutant) => {
           return (
             mutant.codename.toLowerCase().includes(normalisedSearch) ||
@@ -21,9 +21,18 @@ const MutantSearch = ({ mutants, onSelectMutant }) => {
   };
 
   return (
-    <div>
-      <div>
-        <input value={searchTerm} onChange={handleChange} />
+    <div className="mutant-search">
+      <div className="mutant-search__field">
+        <label htmlFor="mutant-search">Search by name or alias</label>
+        <p id="mutant-search-hint" className="mutant-search__hint">
+          Enter at least 4 characters
+        </p>
+        <input
+          id="mutant-search"
+          aria-describedby="mutant-search-hint"
+          value={searchTerm}
+          onChange={handleChange}
+        />
       </div>
 
       <div>
@@ -35,7 +44,7 @@ const MutantSearch = ({ mutants, onSelectMutant }) => {
           />
         ))}
 
-        {normalisedSearch.length >= 4 && filteredMutants.length === 0 && (
+        {normalisedSearch.length >= 2 && filteredMutants.length === 0 && (
           <p>No mutants found with that name</p>
         )}
       </div>

@@ -1,0 +1,18 @@
+@use 'variables' as *;
+
+.header {
+  font-weight: bold;
+  &__banner {
+    background-color: $color-black;
+    color: $color-white;
+    font-size: 2rem;
+    padding: 0.625rem 0;
+  }
+  &__service {
+    background-color: $color-white;
+    color: $color-black;
+    font-size: 1.5rem;
+    padding: 0.938rem 0;
+    border-bottom: 4px solid $color-blue;
+  }
+}
